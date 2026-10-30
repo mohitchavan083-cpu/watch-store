@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cart | WATCHHUB</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<section class="page-head"><div class="container"><h1>Your Shopping Cart</h1></div></section>
+<section class="section"><div class="container">
+    <div class="empty" th:if="${items.isEmpty()}"><h2>Your cart is empty 🛒</h2><p>Add some beautiful watches to your cart.</p><a class="btn" href="/products">Shop Now</a></div>
+    <div th:unless="${items.isEmpty()}">
+        <table class="cart-table">
+            <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
+            <tbody>
+            <tr th:each="item : ${items}">
+                <td><div class="cart-product"><img th:src="${item.product.imageUrl}" th:alt="${item.product.name}"><div><strong th:text="${item.product.name}">Watch</strong><div class="muted" th:text="${item.product.brand}">Brand</div></div></div></td>
+                <td>₹<span th:text="${item.product.price}">0</span></td>
+                <td><form th:action="@{/cart/update/{id}(id=${item.product.id})}" method="post"><input class="qty" type="number" name="qty" min="0" th:max="${item.product.stock}" th:value="${item.quantity}" onchange="this.form.submit()"></form></td>
+                <td><strong>₹<span th:text="${item.subtotal()}">0</span></strong></td>
+                <td><a class="btn btn-dark" th:href="@{/cart/remove/{id}(id=${item.product.id})}">Remove</a></td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="total-box">
+            <div class="total-row"><span>Subtotal</span><strong>₹<span th:text="${total}">0</span></strong></div>
+            <div class="total-row"><span>Shipping</span><strong>FREE</strong></div>
+            <hr><div class="total-row"><span>Total</span><strong>₹<span th:text="${total}">0</span></strong></div>
+            <button class="btn" style="width:100%;margin-top:10px" onclick="alert('Demo checkout: connect your payment gateway here.')">Proceed to Checkout</button>
+        </div>
+    </div>
+</div></section>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

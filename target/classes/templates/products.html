@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Products | WATCHHUB</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<section class="page-head"><div class="container"><h1>Our Watch Collection</h1><p>Choose your style and make every second count.</p></div></section>
+<section class="section"><div class="container">
+    <div class="filterbar">
+        <a href="/products">All</a><a href="/products?category=Analog">Analog</a><a href="/products?category=Chronograph">Chronograph</a><a href="/products?category=Sports">Sports</a><a href="/products?category=Leather">Leather</a><a href="/products?category=Luxury">Luxury</a>
+    </div>
+    <p th:if="${search != null and !search.isBlank()}" class="muted">Search results for: <strong th:text="${search}"></strong></p>
+    <div class="grid" th:if="${!products.isEmpty()}">
+        <div class="card" th:each="p : ${products}">
+            <img class="product-img" th:src="${p.imageUrl}" th:alt="${p.name}">
+            <div class="card-body">
+                <span class="badge" th:text="${p.category}">Category</span>
+                <div class="brand" th:text="${p.brand}">Brand</div>
+                <h3 th:text="${p.name}">Watch</h3>
+                <div class="price">₹<span th:text="${p.price}">0</span><span class="old">₹<span th:text="${p.oldPrice}">0</span></span></div>
+                <div class="actions">
+                    <a class="btn btn-light" th:href="@{/products/{id}(id=${p.id})}">Details</a>
+                    <form th:action="@{/cart/add/{id}(id=${p.id})}" method="post" style="flex:1"><button class="btn" style="width:100%">Add</button></form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="empty" th:if="${products.isEmpty()}"><h2>No watches found</h2><p>Try another search or category.</p><a class="btn" href="/products">View All</a></div>
+</div></section>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin | WATCHHUB</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<div class="admin-nav"><div class="container">ADMIN PANEL — Manage products and customer messages</div></div>
+<section class="section"><div class="container">
+    <div class="stat-grid">
+        <div class="stat"><div class="muted">Total Products</div><strong th:text="${productCount}">0</strong></div>
+        <div class="stat"><div class="muted">Contact Messages</div><strong th:text="${messageCount}">0</strong></div>
+        <div class="stat"><div class="muted">Store Status</div><strong>OPEN</strong></div>
+    </div>
+
+    <div class="admin-actions"><h2>Products</h2><a class="btn" href="/admin/products/new">+ Add Product</a></div>
+    <div style="overflow:auto">
+    <table class="admin-table">
+        <thead><tr><th>ID</th><th>Image</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th>Actions</th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.id}">1</td>
+            <td><img th:src="${p.imageUrl}" width="55" height="55" style="object-fit:cover;border-radius:6px"></td>
+            <td th:text="${p.name}">Watch</td><td th:text="${p.brand}">Brand</td><td th:text="${p.category}">Category</td>
+            <td>₹<span th:text="${p.price}">0</span></td><td th:text="${p.stock}">0</td><td th:text="${p.featured ? 'Yes' : 'No'}">No</td>
+            <td><a class="btn btn-light" th:href="@{/admin/products/edit/{id}(id=${p.id})}">Edit</a> <a class="btn btn-dark" th:href="@{/admin/products/delete/{id}(id=${p.id})}" onclick="return confirm('Delete this product?')">Delete</a></td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="admin-actions"><h2>Customer Messages</h2></div>
+    <div style="overflow:auto">
+    <table class="admin-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Message</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${messages}">
+            <td th:text="${m.id}">1</td><td th:text="${m.name}">Name</td><td th:text="${m.email}">Email</td><td th:text="${m.phone}">Phone</td>
+            <td th:text="${m.message}">Message</td><td th:text="${m.createdAt}">Date</td>
+            <td><a class="btn btn-dark" th:href="@{/admin/messages/delete/{id}(id=${m.id})}">Delete</a></td>
+        </tr>
+        <tr th:if="${messages.isEmpty()}"><td colspan="7">No customer messages yet.</td></tr>
+        </tbody>
+    </table>
+    </div>
+</div></section>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

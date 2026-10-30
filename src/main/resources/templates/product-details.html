@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${product.name} + ' | WATCHHUB'">Product</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<section class="section"><div class="container details">
+    <img class="details-img" th:src="${product.imageUrl}" th:alt="${product.name}">
+    <div>
+        <span class="badge" th:text="${product.category}">Category</span>
+        <div class="brand" style="margin-top:14px" th:text="${product.brand}">Brand</div>
+        <h1 th:text="${product.name}">Watch</h1>
+        <div class="price">₹<span th:text="${product.price}">0</span> <span class="old">₹<span th:text="${product.oldPrice}">0</span></span></div>
+        <p class="description" th:text="${product.description}">Description</p>
+        <p><strong>Stock:</strong> <span th:text="${product.stock}">0</span> units</p>
+        <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post" style="display:flex;gap:10px;align-items:center">
+            <input class="qty" type="number" name="qty" value="1" min="1" th:max="${product.stock}">
+            <button class="btn" type="submit">Add to Cart</button>
+        </form>
+        <div style="margin-top:25px"><a href="/products" class="btn btn-dark">← Continue Shopping</a></div>
+    </div>
+</div></section>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

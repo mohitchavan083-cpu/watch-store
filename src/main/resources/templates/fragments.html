@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="navbar" class="navbar">
+    <div class="container nav-inner">
+        <a class="logo" href="/">WATCH<span>HUB</span></a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/cart">🛒 Cart</a>
+            <a href="/admin">Admin</a>
+        </nav>
+        <a href="/login" class="btn btn-outline-light ms-2">
+    <i class="bi bi-person"></i> Login
+</a>
+        <form class="search" action="/products" method="get">
+            <input name="q" placeholder="Search watches..." />
+            <button type="submit">🔍</button>
+        </form>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>WATCHHUB</h3>
+            <p>Premium watches for every style. Discover classic, sports, minimal and luxury collections.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="/">Home</a><a href="/products">Shop</a><a href="/about">About Us</a><a href="/contact">Contact</a>
+        </div>
+        <div>
+            <h3>Categories</h3>
+            <a href="/products?category=Analog">Analog</a>
+            <a href="/products?category=Chronograph">Chronograph</a>
+            <a href="/products?category=Sports">Sports</a>
+            <a href="/products?category=Luxury">Luxury</a>
+        </div>
+        <div>
+            <h3>Contact</h3>
+            <p>📍 Mumbai, Maharashtra</p>
+            <p>📞 +91 98765 43210</p>
+            <p>✉ support@watchhub.com</p>
+        </div>
+    </div>
+    <div class="container copyright">© 2026 WATCHHUB. All Rights Reserved.</div>
+</footer>
+</body>
+</html>

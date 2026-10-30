@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WATCHHUB | Premium Watches</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="badge">NEW COLLECTION 2026</span>
+            <h1>Time that<br><span style="color:#d4af37">defines you.</span></h1>
+            <p>Shop premium watches with timeless design, reliable quality and styles made for every occasion.</p>
+            <a class="btn" href="/products">Shop Collection →</a>
+        </div>
+        <div class="hero-watch">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=85" alt="Premium watch">
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title"><h2>Why Choose WATCHHUB?</h2><p class="muted">Everything you need for a confident purchase.</p></div>
+        <div class="features">
+            <div class="feature"><div class="icon">🚚</div><h3>Fast Delivery</h3><p class="muted">Quick and safe delivery across India.</p></div>
+            <div class="feature"><div class="icon">🛡️</div><h3>Genuine Products</h3><p class="muted">Quality watches from trusted brands.</p></div>
+            <div class="feature"><div class="icon">↩️</div><h3>Easy Returns</h3><p class="muted">Simple support for your purchase.</p></div>
+            <div class="feature"><div class="icon">💳</div><h3>Secure Payment</h3><p class="muted">Safe checkout experience.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background:#f0f0f0">
+    <div class="container">
+        <div class="section-title"><h2>Featured Watches</h2><p class="muted">Hand-picked watches from our collection.</p></div>
+        <div class="grid">
+            <div class="card" th:each="p : ${featuredProducts}">
+                <img class="product-img" th:src="${p.imageUrl}" th:alt="${p.name}">
+                <div class="card-body">
+                    <span class="badge" th:text="${p.category}">Category</span>
+                    <div class="brand" th:text="${p.brand}">Brand</div>
+                    <h3 th:text="${p.name}">Watch</h3>
+                    <div class="price">₹<span th:text="${p.price}">0</span>
+                        <span class="old">₹<span th:text="${p.oldPrice}">0</span></span>
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-light" th:href="@{/products/{id}(id=${p.id})}">View</a>
+                        <form th:action="@{/cart/add/{id}(id=${p.id})}" method="post" style="flex:1">
+                            <button class="btn" style="width:100%" type="submit">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:28px"><a class="btn btn-dark" href="/products">View All Watches</a></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container banner">
+        <div><h2>Find your perfect timepiece.</h2><p class="muted">From everyday minimal watches to statement luxury pieces.</p></div>
+        <a class="btn" href="/products">Explore Now</a>
+    </div>
+</section>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | WATCHHUB</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<section class="page-head"><div class="container"><h1>Contact Us</h1><p>We are here to help.</p></div></section>
+<section class="section"><div class="container about-grid">
+    <div><h2>Let's talk</h2><p class="description">Have a question about a watch, an order or our collection? Send us a message.</p><p>📍 Mumbai, Maharashtra, India</p><p>📞 +91 98765 43210</p><p>✉ support@watchhub.com</p></div>
+    <div class="form">
+        <div class="alert" th:if="${param.success}">Your message was sent successfully!</div>
+        <form th:action="@{/contact}" th:object="${contactMessage}" method="post">
+            <label>Name</label><input type="text" th:field="*{name}" placeholder="Your name"><div class="error" th:errors="*{name}"></div>
+            <label>Email</label><input type="email" th:field="*{email}" placeholder="you@example.com"><div class="error" th:errors="*{email}"></div>
+            <label>Phone</label><input type="text" th:field="*{phone}" placeholder="+91">
+            <label>Message</label><textarea th:field="*{message}" placeholder="Write your message..."></textarea><div class="error" th:errors="*{message}"></div>
+            <button class="btn" style="margin-top:15px" type="submit">Send Message</button>
+        </form>
+    </div>
+</div></section>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
